@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     onError: (msg) => showToast(msg, 'error')
   });
 
-  // DOM Elements
+  // Safe DOM Elements Lookup with fallbacks
   const btnStart = document.getElementById('btnStart');
   const btnStartContainer = document.getElementById('btnStartContainer');
   const gaugeCenterContent = document.getElementById('gaugeCenterContent');
@@ -41,10 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadValEl = document.getElementById('downloadValue');
   const uploadValEl = document.getElementById('uploadValue');
 
-  const pingCard = document.getElementById('topPingBox');
-  const jitterCard = document.getElementById('topJitterBox');
-  const downloadCard = document.getElementById('topDownloadBox');
-  const uploadCard = document.getElementById('topUploadBox');
+  const pingCard = document.getElementById('topPingBox') || document.getElementById('pingCard');
+  const jitterCard = document.getElementById('topJitterBox') || document.getElementById('jitterCard');
+  const downloadCard = document.getElementById('topDownloadBox') || document.getElementById('downloadCard');
+  const uploadCard = document.getElementById('topUploadBox') || document.getElementById('uploadCard');
 
   const dataUsedVal = document.getElementById('dataUsedValue');
   const streamCountVal = document.getElementById('streamCountValue');
@@ -53,11 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load Telemetry / IP Info
   fetchIpInfo();
 
-  // Button Start / Stop
-  btnStart.addEventListener('click', () => {
+  // Unified Handler for Start / Stop Speedtest
+  function triggerStartSpeedtest(e) {
+    if (e && e.preventDefault) e.preventDefault();
     if (engine.state === 'idle' || engine.state === 'done' || engine.state === 'aborted') {
-      audio.playStart();
-      chart.reset();
+      try { audio?.playStart(); } catch (err) {}
+      chart?.reset();
       resetUI();
       engine.start();
     } else {
@@ -65,61 +66,71 @@ document.addEventListener('DOMContentLoaded', () => {
       resetUI();
       showToast('Pengujian dibatalkan.', 'info');
     }
-  });
+  }
+
+  // Bind click and touch events
+  if (btnStart) {
+    btnStart.addEventListener('click', triggerStartSpeedtest);
+  }
 
   // Restart Button
-  document.getElementById('btnRestart')?.addEventListener('click', () => {
-    audio.playStart();
-    chart.reset();
-    resetUI();
-    engine.start();
+  document.getElementById('btnRestart')?.addEventListener('click', (e) => {
+    triggerStartSpeedtest(e);
   });
 
   // UI Event Handlers
   function handleStatusChange(status) {
     const gaugeSummaryPill = document.getElementById('gaugeSummaryPill');
     if (status === 'ping') {
-      btnStartContainer.style.display = 'none';
-      gaugeCenterContent.style.display = 'flex';
+      if (btnStartContainer) btnStartContainer.style.display = 'none';
+      if (gaugeCenterContent) gaugeCenterContent.style.display = 'flex';
       if (gaugeSummaryPill) gaugeSummaryPill.style.display = 'none';
-      testPhaseLabel.textContent = 'MENGUKUR PING & JITTER...';
-      testPhaseLabel.className = 'test-phase-label active-ping';
-      pingCard.classList.add('active');
-      jitterCard.classList.add('active');
-      gauge.setMode('ping');
+      if (testPhaseLabel) {
+        testPhaseLabel.textContent = 'MENGUKUR PING...';
+        testPhaseLabel.className = 'test-phase-label active-ping';
+      }
+      pingCard?.classList.add('active');
+      jitterCard?.classList.add('active');
+      gauge?.setMode('ping');
     } else if (status === 'download') {
-      testPhaseLabel.textContent = 'MENGUNDUH (DOWNLOAD)...';
-      testPhaseLabel.className = 'test-phase-label active-download';
-      pingCard.classList.remove('active');
-      jitterCard.classList.remove('active');
-      pingCard.classList.add('completed');
-      jitterCard.classList.add('completed');
-      downloadCard.classList.add('active');
-      currentSpeedUnit.textContent = 'Mbps';
-      gauge.setMode('download');
+      if (testPhaseLabel) {
+        testPhaseLabel.textContent = 'MENGUNDUH...';
+        testPhaseLabel.className = 'test-phase-label active-download';
+      }
+      pingCard?.classList.remove('active');
+      jitterCard?.classList.remove('active');
+      pingCard?.classList.add('completed');
+      jitterCard?.classList.add('completed');
+      downloadCard?.classList.add('active');
+      if (currentSpeedUnit) currentSpeedUnit.textContent = 'Mbps';
+      gauge?.setMode('download');
     } else if (status === 'upload') {
-      testPhaseLabel.textContent = 'MENGUNGGAH (UPLOAD)...';
-      testPhaseLabel.className = 'test-phase-label active-upload';
-      downloadCard.classList.remove('active');
-      downloadCard.classList.add('completed');
-      uploadCard.classList.add('active');
-      currentSpeedUnit.textContent = 'Mbps';
-      gauge.setMode('upload');
+      if (testPhaseLabel) {
+        testPhaseLabel.textContent = 'MENGUNGGAH...';
+        testPhaseLabel.className = 'test-phase-label active-upload';
+      }
+      downloadCard?.classList.remove('active');
+      downloadCard?.classList.add('completed');
+      uploadCard?.classList.add('active');
+      if (currentSpeedUnit) currentSpeedUnit.textContent = 'Mbps';
+      gauge?.setMode('upload');
     } else if (status === 'done') {
-      testPhaseLabel.textContent = 'PENGUJIAN SELESAI';
-      testPhaseLabel.className = 'test-phase-label active-done';
-      uploadCard.classList.remove('active');
-      uploadCard.classList.add('completed');
-      postTestActions.classList.add('show');
+      if (testPhaseLabel) {
+        testPhaseLabel.textContent = 'SELESAI';
+        testPhaseLabel.className = 'test-phase-label active-done';
+      }
+      uploadCard?.classList.remove('active');
+      uploadCard?.classList.add('completed');
+      postTestActions?.classList.add('show');
     } else if (status === 'idle') {
-      btnStartContainer.style.display = 'flex';
-      gaugeCenterContent.style.display = 'none';
+      if (btnStartContainer) btnStartContainer.style.display = 'flex';
+      if (gaugeCenterContent) gaugeCenterContent.style.display = 'none';
       if (gaugeSummaryPill) gaugeSummaryPill.style.display = 'none';
-      downloadCard.classList.remove('active', 'completed');
-      uploadCard.classList.remove('active', 'completed');
-      pingCard.classList.remove('active', 'completed');
-      jitterCard.classList.remove('active', 'completed');
-      gauge.reset();
+      downloadCard?.classList.remove('active', 'completed');
+      uploadCard?.classList.remove('active', 'completed');
+      pingCard?.classList.remove('active', 'completed');
+      jitterCard?.classList.remove('active', 'completed');
+      gauge?.reset();
     }
   }
 

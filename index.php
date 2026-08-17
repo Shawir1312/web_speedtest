@@ -356,11 +356,11 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- JavaScript Modules -->
-  <script src="assets/js/audio.js"></script>
-  <script src="assets/js/gauge.js"></script>
-  <script src="assets/js/charts.js"></script>
-  <script src="assets/js/speedtest-engine.js"></script>
-  <script src="assets/js/app.js"></script>
+  <!-- JavaScript Modules dengan cache buster -->
+  <script src="assets/js/audio.js?v=<?= time() ?>"></script>
+  <script src="assets/js/gauge.js?v=<?= time() ?>"></script>
+  <script src="assets/js/charts.js?v=<?= time() ?>"></script>
+  <script src="assets/js/speedtest-engine.js?v=<?= time() ?>"></script>
+  <script src="assets/js/app.js?v=<?= time() ?>"></script>
 </body>
 </html>
