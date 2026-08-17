@@ -104,11 +104,13 @@ class SpeedGauge {
       return;
     }
 
-    // 1. Gambar Track Busur Latar Belakang (Dark Gray Track)
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    // 1. Gambar Track Busur Latar Belakang
     const trackWidth = Math.max(8, Math.min(14, radius * 0.10));
     ctx.beginPath();
     ctx.arc(cx, cy, radius, this.startAngle, this.endAngle, false);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
     ctx.lineWidth = trackWidth;
     ctx.lineCap = 'round';
     ctx.stroke();
@@ -122,27 +124,27 @@ class SpeedGauge {
       // Tentukan gradient warna berdasarkan mode tes
       const grad = ctx.createLinearGradient(cx - radius, cy, cx + radius, cy);
       if (this.mode === 'download') {
-        grad.addColorStop(0, '#00f2fe');
-        grad.addColorStop(1, '#4facfe');
-        ctx.shadowColor = 'rgba(0, 242, 254, 0.7)';
+        grad.addColorStop(0, isDark ? '#00f2fe' : '#0284c7');
+        grad.addColorStop(1, isDark ? '#4facfe' : '#2563eb');
+        ctx.shadowColor = isDark ? 'rgba(0, 242, 254, 0.7)' : 'rgba(2, 132, 199, 0.5)';
       } else if (this.mode === 'upload') {
-        grad.addColorStop(0, '#9d4edd');
-        grad.addColorStop(1, '#f72585');
-        ctx.shadowColor = 'rgba(157, 78, 221, 0.7)';
+        grad.addColorStop(0, isDark ? '#9d4edd' : '#7c3aed');
+        grad.addColorStop(1, isDark ? '#f72585' : '#db2777');
+        ctx.shadowColor = isDark ? 'rgba(157, 78, 221, 0.7)' : 'rgba(124, 58, 237, 0.5)';
       } else if (this.mode === 'ping') {
         grad.addColorStop(0, '#f59e0b');
         grad.addColorStop(1, '#fbbf24');
-        ctx.shadowColor = 'rgba(245, 158, 11, 0.7)';
+        ctx.shadowColor = 'rgba(245, 158, 11, 0.6)';
       } else {
         grad.addColorStop(0, '#10b981');
-        grad.addColorStop(1, '#00f2fe');
-        ctx.shadowColor = 'rgba(16, 185, 129, 0.6)';
+        grad.addColorStop(1, isDark ? '#00f2fe' : '#0284c7');
+        ctx.shadowColor = 'rgba(16, 185, 129, 0.5)';
       }
 
       ctx.strokeStyle = grad;
       ctx.lineWidth = trackWidth;
       ctx.lineCap = 'round';
-      ctx.shadowBlur = 16;
+      ctx.shadowBlur = 14;
       ctx.stroke();
       ctx.shadowBlur = 0; // reset shadow
     }
@@ -167,7 +169,9 @@ class SpeedGauge {
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
-      ctx.strokeStyle = isMajor ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)';
+      ctx.strokeStyle = isMajor 
+        ? (isDark ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.35)') 
+        : (isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(15, 23, 42, 0.12)');
       ctx.lineWidth = isMajor ? 2 : 1;
       ctx.stroke();
 
@@ -175,7 +179,7 @@ class SpeedGauge {
         const textR = radius - radius * 0.23;
         const tx = cx + Math.cos(angle) * textR;
         const ty = cy + Math.sin(angle) * textR;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(15, 23, 42, 0.65)';
         ctx.fillText(val.toString(), tx, ty);
       }
     });
@@ -183,9 +187,9 @@ class SpeedGauge {
     // 4. Gambar Titik Pusat Glowing Dial
     ctx.beginPath();
     ctx.arc(cx, cy, radius * 0.72, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(14, 20, 38, 0.65)';
+    ctx.fillStyle = isDark ? 'rgba(14, 20, 38, 0.65)' : 'rgba(255, 255, 255, 0.85)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.06)';
     ctx.lineWidth = 1;
     ctx.stroke();
 

@@ -53,6 +53,41 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load Telemetry / IP Info
   fetchIpInfo();
 
+  // Theme Switcher (Default Mode Cerah / Mode Gelap)
+  const btnThemeToggle = document.getElementById('btnThemeToggle');
+  const themeIconSun = document.getElementById('themeIconSun');
+  const themeIconMoon = document.getElementById('themeIconMoon');
+
+  function updateThemeUI(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaThemeColor = document.getElementById('metaThemeColor');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#070913' : '#f1f5f9');
+    }
+    if (themeIconSun && themeIconMoon) {
+      if (theme === 'dark') {
+        themeIconSun.style.display = 'block';
+        themeIconMoon.style.display = 'none';
+      } else {
+        themeIconSun.style.display = 'none';
+        themeIconMoon.style.display = 'block';
+      }
+    }
+    chart?.render();
+  }
+
+  // Sync initial icons
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  updateThemeUI(initialTheme);
+
+  btnThemeToggle?.addEventListener('click', () => {
+    const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const nextTheme = activeTheme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('snet_theme', nextTheme);
+    updateThemeUI(nextTheme);
+    showToast(nextTheme === 'dark' ? 'Mode Gelap diaktifkan' : 'Mode Cerah diaktifkan', 'info');
+  });
+
   // Unified Handler for Start / Stop Speedtest
   function triggerStartSpeedtest(e) {
     if (e && e.preventDefault) e.preventDefault();

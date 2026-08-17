@@ -133,11 +133,12 @@ class SpeedChart {
     const ctx = this.ctx;
     const w = this.width;
     const h = this.height;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
     ctx.clearRect(0, 0, w, h);
 
     // Gambar Garis Grid Horizontal
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.07)';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
 
@@ -150,13 +151,13 @@ class SpeedChart {
     }
     ctx.setLineDash([]);
 
-    // Gambar Kurva Download (Cyan)
+    // Gambar Kurva Download (Cyan / Deep Blue)
     if (this.downloadPoints.length > 0) {
       this.drawCurve(
         this.downloadPoints,
-        '#00f2fe',
-        'rgba(0, 242, 254, 0.8)',
-        ['rgba(0, 242, 254, 0.25)', 'rgba(0, 242, 254, 0.0)']
+        isDark ? '#00f2fe' : '#0284c7',
+        isDark ? 'rgba(0, 242, 254, 0.8)' : 'rgba(2, 132, 199, 0.5)',
+        isDark ? ['rgba(0, 242, 254, 0.25)', 'rgba(0, 242, 254, 0.0)'] : ['rgba(2, 132, 199, 0.2)', 'rgba(2, 132, 199, 0.0)']
       );
     }
 
@@ -164,9 +165,9 @@ class SpeedChart {
     if (this.uploadPoints.length > 0) {
       this.drawCurve(
         this.uploadPoints,
-        '#a855f7',
-        'rgba(168, 85, 247, 0.8)',
-        ['rgba(168, 85, 247, 0.25)', 'rgba(168, 85, 247, 0.0)']
+        isDark ? '#a855f7' : '#7c3aed',
+        isDark ? 'rgba(168, 85, 247, 0.8)' : 'rgba(124, 58, 237, 0.5)',
+        isDark ? ['rgba(168, 85, 247, 0.25)', 'rgba(168, 85, 247, 0.0)'] : ['rgba(124, 58, 237, 0.2)', 'rgba(124, 58, 237, 0.0)']
       );
     }
   }
