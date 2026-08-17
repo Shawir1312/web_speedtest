@@ -41,13 +41,8 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
     <!-- Navigation Bar -->
     <header class="navbar">
       <a href="index.php" class="brand">
-        <div class="brand-logo-wrap">
-          <img src="logo.png?v=<?= time() ?>" alt="S.NET Logo" class="brand-img-logo">
-        </div>
-        <div class="brand-text">
-          <h1>S.NET <span class="brand-badge">SPEEDTEST</span></h1>
-          <p><?= $tagline ?></p>
-        </div>
+        <img src="logo.png?v=<?= time() ?>" alt="S.NET SPEEDTEST" class="brand-img-logo">
+        <span class="brand-badge">SPEEDTEST</span>
       </a>
 
       <div class="nav-actions">

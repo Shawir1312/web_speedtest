@@ -128,26 +128,24 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   color: var(--text-main);
   min-width: 0;
 }
 
-.brand-logo-wrap {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.brand-img-logo {
+  height: 48px;
+  width: auto;
+  max-width: 230px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.45));
+  transition: var(--transition-smooth);
 }
 
-.brand-img-logo {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.45));
+.brand:hover .brand-img-logo {
+  filter: drop-shadow(0 0 18px rgba(0, 242, 254, 0.7));
+  transform: scale(1.02);
 }
 
 .brand-icon {
@@ -1257,27 +1255,19 @@ body {
   }
 
   .navbar {
-    padding: 0.6rem 0.85rem;
-    margin-bottom: 0.85rem;
+    padding: 0.55rem 0.85rem;
+    margin-bottom: 0.75rem;
     border-radius: var(--radius-md);
   }
 
-  .brand-text h1 {
-    font-size: 1.05rem;
+  .brand-img-logo {
+    height: 38px;
+    max-width: 175px;
   }
 
-  .brand-text p {
-    display: none; /* Sembunyikan tagline panjang di mobile */
-  }
-
-  .brand-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .brand-icon svg {
-    width: 18px;
-    height: 18px;
+  .brand-badge {
+    font-size: 0.55rem;
+    padding: 1px 5px;
   }
 
   /* Top 4 Metrics Header on Mobile (Tetap Horizontal 1 Baris) */
