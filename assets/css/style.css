@@ -1248,26 +1248,37 @@ body {
   }
 }
 
-/* Mobile Devices (max-width: 640px) */
+/* Mobile Devices (max-width: 640px) - Auto-Fit Single Screen */
 @media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+
   .app-container {
-    padding: 0.75rem 0.75rem 2rem 0.75rem;
+    padding: 0.4rem 0.65rem 0.85rem 0.65rem;
+    min-height: 100dvh;
+    justify-content: space-between;
   }
 
   .navbar {
-    padding: 0.55rem 0.85rem;
-    margin-bottom: 0.75rem;
-    border-radius: var(--radius-md);
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.35rem;
+    border-radius: var(--radius-sm);
   }
 
   .brand-img-logo {
-    height: 38px;
-    max-width: 175px;
+    height: 32px;
+    max-width: 145px;
   }
 
   .brand-badge {
-    font-size: 0.55rem;
-    padding: 1px 5px;
+    font-size: 0.52rem;
+    padding: 1px 4px;
+  }
+
+  .btn-icon {
+    width: 32px;
+    height: 32px;
   }
 
   /* Top 4 Metrics Header on Mobile (Tetap Horizontal 1 Baris) */
@@ -1276,227 +1287,198 @@ body {
     flex-direction: row !important;
     justify-content: space-between !important;
     gap: 4px !important;
-    margin-bottom: 0.65rem !important;
+    margin-bottom: 0.35rem !important;
   }
 
   .top-metric-box {
-    padding: 0.45rem 0.2rem !important;
-    border-radius: var(--radius-sm) !important;
+    padding: 0.35rem 0.15rem !important;
+    border-radius: 6px !important;
   }
 
   .top-metric-label {
-    font-size: 0.56rem !important;
+    font-size: 0.52rem !important;
     gap: 2px !important;
-    margin-bottom: 2px !important;
+    margin-bottom: 1px !important;
   }
 
   .top-metric-label svg {
-    width: 10px !important;
-    height: 10px !important;
+    width: 9px !important;
+    height: 9px !important;
   }
 
   .top-metric-val {
-    font-size: 0.98rem !important;
+    font-size: 0.95rem !important;
   }
 
   .top-metric-val small {
-    font-size: 0.48rem !important;
+    font-size: 0.46rem !important;
   }
 
   /* Compact Telemetry Information on Mobile */
   .compact-info-wrapper {
     max-width: 100% !important;
-    margin: 0.6rem auto 1rem auto !important;
-    padding: 0.35rem 0.75rem !important;
+    margin: 0.25rem auto 0.35rem auto !important;
+    padding: 0.25rem 0.65rem !important;
+    border-radius: var(--radius-sm);
   }
 
   .compact-info-row {
-    padding: 0.35rem 0 !important;
-    gap: 10px !important;
+    padding: 0.25rem 0 !important;
+    gap: 8px !important;
   }
 
   .compact-info-icon {
-    width: 28px !important;
-    height: 28px !important;
+    width: 24px !important;
+    height: 24px !important;
   }
 
   .compact-info-icon svg {
-    width: 14px !important;
-    height: 14px !important;
+    width: 12px !important;
+    height: 12px !important;
   }
 
   .compact-info-main {
-    font-size: 0.82rem !important;
+    font-size: 0.78rem !important;
   }
 
   .compact-info-sub {
-    font-size: 0.68rem !important;
+    font-size: 0.64rem !important;
   }
 
-  /* Speedometer Gauge on Mobile */
+  /* Speedometer Gauge on Mobile - Auto-Fit */
   .speedtest-arena {
-    margin-bottom: 1rem;
+    margin-bottom: 0.35rem;
   }
 
   .gauge-wrapper {
-    max-width: 290px;
+    max-width: clamp(190px, 48vw, 230px);
   }
 
   .current-speed-value {
-    font-size: 3.1rem;
-    letter-spacing: -1.5px;
+    font-size: 2.7rem;
+    letter-spacing: -1px;
   }
 
   .current-speed-unit {
-    font-size: 0.88rem;
+    font-size: 0.78rem;
+    margin-top: 1px;
   }
 
   .test-phase-label {
-    font-size: 0.7rem;
-    letter-spacing: 1.2px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
   }
 
   .btn-start {
-    width: 125px;
-    height: 125px;
-    font-size: 1.25rem;
-    letter-spacing: 2px;
+    width: 105px;
+    height: 105px;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
   }
 
   .start-pulse {
-    width: 125px;
-    height: 125px;
+    width: 105px;
+    height: 105px;
   }
 
   .btn-start-sub {
-    font-size: 0.55rem;
+    font-size: 0.5rem;
   }
 
-  /* Metrics Grid on Mobile - Clean 2x2 Grid */
-  .metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.55rem;
-    margin-bottom: 1rem;
-  }
-
-  .metric-card {
-    padding: 0.75rem 0.85rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .metric-icon {
-    width: 22px;
-    height: 22px;
-  }
-
-  .metric-icon svg {
-    width: 13px;
-    height: 13px;
-  }
-
-  .metric-name {
-    font-size: 0.72rem;
-    letter-spacing: 0.5px;
-  }
-
-  .metric-badge {
-    display: none; /* Sembunyikan badge status sekunder untuk hemat ruang */
-  }
-
-  .metric-number {
-    font-size: 1.55rem;
-  }
-
-  .metric-unit {
-    font-size: 0.72rem;
-  }
-
-  .metric-footer {
-    display: none; /* Sembunyikan footer kartu di mobile agar tetap ringkas */
-  }
-
-  /* Real-time Waveform Chart */
+  /* Real-time Waveform Chart on Mobile */
   .chart-section {
-    padding: 0.75rem 0.85rem;
-    margin-bottom: 1rem;
+    padding: 0.4rem 0.65rem;
+    margin-bottom: 0.35rem;
     border-radius: var(--radius-sm);
+  }
+
+  .chart-header {
+    margin-bottom: 0.25rem;
+  }
+
+  .chart-title {
+    font-size: 0.7rem;
   }
 
   .chart-canvas-container {
-    height: 110px;
+    height: 55px;
   }
 
   /* Sub-metrics bar */
   .sub-metrics-bar {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.4rem;
-    margin-bottom: 1rem;
+    display: flex !important;
+    justify-content: space-around !important;
+    gap: 4px !important;
+    margin-bottom: 0.25rem !important;
   }
 
   .sub-metric-item {
-    padding: 0.5rem 0.4rem;
-    flex-direction: column;
-    text-align: center;
-    gap: 2px;
+    background: transparent !important;
+    border: none !important;
+    padding: 2px !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 1px !important;
   }
 
   .sub-metric-name {
-    font-size: 0.65rem;
+    font-size: 0.58rem !important;
   }
 
   .sub-metric-val {
-    font-size: 0.78rem;
+    font-size: 0.72rem !important;
   }
 
   /* Post test action buttons */
   .post-test-actions {
-    flex-direction: column;
+    flex-direction: row;
     width: 100%;
-    gap: 8px;
+    gap: 6px;
+    margin-bottom: 0.35rem;
   }
 
   .btn-action-primary, .btn-action-secondary {
-    width: 100%;
-    justify-content: center;
-    padding: 9px 16px;
-    font-size: 0.85rem;
+    flex: 1;
+    padding: 7px 12px;
+    font-size: 0.78rem;
   }
 
   /* Toast Notification */
   .toast-container {
-    bottom: 12px;
-    right: 12px;
-    left: 12px;
+    bottom: 8px;
+    right: 8px;
+    left: 8px;
   }
 
   .toast {
-    font-size: 0.78rem;
-    padding: 8px 12px;
+    font-size: 0.74rem;
+    padding: 6px 10px;
+  }
+
+  .app-footer {
+    padding: 0.35rem 0 0.15rem 0;
+    font-size: 0.64rem;
   }
 }
 
 /* Extra Small Phones (max-width: 360px) */
 @media (max-width: 360px) {
   .gauge-wrapper {
-    max-width: 250px;
+    max-width: 180px;
   }
 
   .current-speed-value {
-    font-size: 2.6rem;
+    font-size: 2.3rem;
   }
 
   .btn-start {
-    width: 110px;
-    height: 110px;
-    font-size: 1.1rem;
+    width: 95px;
+    height: 95px;
+    font-size: 0.95rem;
   }
 
   .start-pulse {
-    width: 110px;
-    height: 110px;
-  }
-
-  .metric-number {
-    font-size: 1.35rem;
+    width: 95px;
+    height: 95px;
   }
 }
