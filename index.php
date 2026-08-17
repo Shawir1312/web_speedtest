@@ -26,8 +26,8 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
   <meta name="description" content="Uji kecepatan koneksi internet Anda secara akurat (Ping, Jitter, Download, Upload) langsung ke node server S.NET.">
   <meta name="theme-color" content="#070913">
   
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- CSS Stylesheet dengan cache buster -->
+  <link rel="stylesheet" href="assets/css/style.css?v=<?= time() ?>">
 </head>
 <body>
   <!-- Cyber Background Elements -->
@@ -67,35 +67,35 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
       </div>
     </header>
 
-    <!-- Top 4-Metrics Bar (Tampil di Atas Gauge) -->
-    <section class="top-metrics-header" id="topMetricsHeader">
-      <div class="top-metric-box top-ping" id="topPingBox">
+    <!-- Top 4-Metrics Bar (Pasti Horizontal 4 Kolom Rapi di Atas Gauge) -->
+    <section class="top-metrics-header" id="topMetricsHeader" style="display: flex; flex-direction: row; justify-content: space-between; gap: 6px; width: 100%; margin-bottom: 1rem;">
+      <div class="top-metric-box top-ping" id="topPingBox" style="flex: 1 1 0; min-width: 0;">
         <div class="top-metric-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
           <span>PING</span>
         </div>
         <div class="top-metric-val"><span id="pingValue">--</span> <small>ms</small></div>
       </div>
 
-      <div class="top-metric-box top-jitter" id="topJitterBox">
+      <div class="top-metric-box top-jitter" id="topJitterBox" style="flex: 1 1 0; min-width: 0;">
         <div class="top-metric-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3 8 4-16 3 8h4"></path></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3 8 4-16 3 8h4"></path></svg>
           <span>JITTER</span>
         </div>
         <div class="top-metric-val"><span id="jitterValue">--</span> <small>ms</small></div>
       </div>
 
-      <div class="top-metric-box top-download" id="topDownloadBox">
+      <div class="top-metric-box top-download" id="topDownloadBox" style="flex: 1 1 0; min-width: 0;">
         <div class="top-metric-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span>UNDUHAN</span>
         </div>
         <div class="top-metric-val"><span id="downloadValue">--</span> <small>Mbps</small></div>
       </div>
 
-      <div class="top-metric-box top-upload" id="topUploadBox">
+      <div class="top-metric-box top-upload" id="topUploadBox" style="flex: 1 1 0; min-width: 0;">
         <div class="top-metric-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           <span>UNGGAHAN</span>
         </div>
         <div class="top-metric-val"><span id="uploadValue">--</span> <small>Mbps</small></div>
@@ -138,7 +138,7 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
       </button>
 
       <button id="btnShare" class="btn-action-secondary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="18" cy="5" r="3"></circle>
           <circle cx="6" cy="12" r="3"></circle>
           <circle cx="18" cy="19" r="3"></circle>
@@ -149,35 +149,27 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
       </button>
     </section>
 
-    <!-- Telemetry Information (Client & Server Node di Bawah Gauge) -->
-    <section class="telemetry-bar">
-      <!-- Client Info -->
-      <div class="telemetry-card telemetry-client">
-        <div class="telemetry-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
+    <!-- Compact Telemetry Information (Client & Server Node Ringkas di Bawah Gauge) -->
+    <section class="compact-info-wrapper">
+      <!-- Client Row -->
+      <div class="compact-info-row">
+        <div class="compact-info-icon icon-user">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         </div>
-        <div class="telemetry-details">
-          <div class="telemetry-value" id="clientIspText">Mendeteksi ISP Klien...</div>
-          <div class="telemetry-sub"><span id="clientIpText">Memeriksa IP...</span> &bull; <span id="clientLocText">Lokasi Klien</span></div>
+        <div class="compact-info-content">
+          <div class="compact-info-main" id="clientIspText">Mendeteksi ISP Klien...</div>
+          <div class="compact-info-sub"><span id="clientIpText">Memeriksa IP</span> &bull; <span id="clientLocText">Lokasi Klien</span></div>
         </div>
       </div>
 
-      <!-- Server VPS Node Info -->
-      <div class="telemetry-card telemetry-server">
-        <div class="telemetry-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-            <line x1="6" y1="6" x2="6.01" y2="6"></line>
-            <line x1="6" y1="18" x2="6.01" y2="18"></line>
-          </svg>
+      <!-- Server Row -->
+      <div class="compact-info-row">
+        <div class="compact-info-icon icon-server">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
         </div>
-        <div class="telemetry-details">
-          <div class="telemetry-value" id="serverNameText"><?= htmlspecialchars($config['server_name'] ?? 'S.NET Node') ?></div>
-          <div class="telemetry-sub"><?= htmlspecialchars($config['server_location'] ?? 'Jakarta, ID') ?> &bull; <span id="serverProviderText"><?= htmlspecialchars($config['provider_name'] ?? 'S.NET') ?></span></div>
+        <div class="compact-info-content">
+          <div class="compact-info-main" id="serverNameText"><?= htmlspecialchars($config['server_name'] ?? 'S.NET Node') ?></div>
+          <div class="compact-info-sub"><?= htmlspecialchars($config['server_location'] ?? 'Jakarta, ID') ?> &bull; <span id="serverProviderText"><?= htmlspecialchars($config['provider_name'] ?? 'S.NET') ?></span></div>
         </div>
       </div>
     </section>
