@@ -386,13 +386,36 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.strokeRect(30, 30, 1140, 570);
 
     // Header Logo & Branding
-    ctx.fillStyle = '#00f2fe';
-    ctx.font = '900 38px Outfit, sans-serif';
-    ctx.fillText('S.NET SPEEDTEST', 70, 95);
+    const logoImg = new Image();
+    logoImg.src = 'logo.png';
+    
+    const drawHeaderInfo = (hasLogo) => {
+      const startX = hasLogo ? 145 : 70;
+      ctx.fillStyle = '#00f2fe';
+      ctx.font = '900 38px Outfit, sans-serif';
+      ctx.fillText('S.NET SPEEDTEST', startX, 95);
 
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '500 18px Outfit, sans-serif';
-    ctx.fillText('Client Bandwidth & Latency Verification Report', 70, 130);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 18px Outfit, sans-serif';
+      ctx.fillText('Client Bandwidth & Latency Verification Report', startX, 128);
+    };
+
+    if (logoImg.complete && logoImg.naturalWidth !== 0) {
+      try { ctx.drawImage(logoImg, 70, 58, 60, 60); } catch(e) {}
+      drawHeaderInfo(true);
+    } else {
+      drawHeaderInfo(false);
+      logoImg.onload = () => {
+        try { 
+          ctx.drawImage(logoImg, 70, 58, 60, 60); 
+          // clear header text area & redraw with offset
+          ctx.fillStyle = '#080d1e';
+          ctx.fillRect(70, 45, 600, 100);
+          ctx.drawImage(logoImg, 70, 58, 60, 60);
+          drawHeaderInfo(true);
+        } catch(e) {}
+      };
+    }
 
     // Separator
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';

@@ -25,6 +25,8 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
   
   <meta name="description" content="Uji kecepatan koneksi internet Anda secara akurat (Ping, Jitter, Download, Upload) langsung ke node server S.NET.">
   <meta name="theme-color" content="#070913">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   
   <!-- CSS Stylesheet dengan cache buster -->
   <link rel="stylesheet" href="assets/css/style.css?v=<?= time() ?>">
@@ -39,10 +41,8 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
     <!-- Navigation Bar -->
     <header class="navbar">
       <a href="index.php" class="brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-          </svg>
+        <div class="brand-logo-wrap">
+          <img src="logo.png?v=<?= time() ?>" alt="S.NET Logo" class="brand-img-logo">
         </div>
         <div class="brand-text">
           <h1>S.NET <span class="brand-badge">SPEEDTEST</span></h1>
