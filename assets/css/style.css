@@ -217,11 +217,104 @@ body {
   transform: translateY(-2px);
 }
 
+/* Top 4-Metrics Header Bar (Tepat di Atas Gauge) */
+.top-metrics-header {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.top-metric-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.top-metric-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  transition: var(--transition-smooth);
+}
+
+.top-metric-box.active,
+.top-metric-box.completed {
+  border-color: var(--border-glow);
+  background: var(--bg-card-hover);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.top-metric-box.active {
+  transform: translateY(-2px);
+}
+
+.top-metric-box.top-ping.active::before,
+.top-metric-box.top-ping.completed::before { background: var(--accent-yellow); }
+
+.top-metric-box.top-jitter.active::before,
+.top-metric-box.top-jitter.completed::before { background: var(--accent-green); }
+
+.top-metric-box.top-download.active::before,
+.top-metric-box.top-download.completed::before { background: linear-gradient(90deg, var(--primary-cyan), var(--primary-blue)); }
+
+.top-metric-box.top-upload.active::before,
+.top-metric-box.top-upload.completed::before { background: linear-gradient(90deg, var(--accent-purple), var(--accent-magenta)); }
+
+.top-metric-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.top-ping .top-metric-label { color: var(--accent-yellow); }
+.top-jitter .top-metric-label { color: var(--accent-green); }
+.top-download .top-metric-label { color: var(--primary-cyan); }
+.top-upload .top-metric-label { color: #c084fc; }
+
+.top-metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.top-metric-val small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  font-family: var(--font-main);
+  text-transform: uppercase;
+  margin-left: 2px;
+}
+
 /* Telemetry Header Bar (Client & Server Info) */
 .telemetry-bar {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  margin-top: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
@@ -1094,27 +1187,55 @@ body {
     height: 18px;
   }
 
-  /* Telemetry Bar */
+  /* Top 4 Metrics Header on Mobile */
+  .top-metrics-header {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 0.75rem;
+  }
+
+  .top-metric-box {
+    padding: 0.5rem 0.25rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .top-metric-label {
+    font-size: 0.58rem;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .top-metric-label svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .top-metric-val {
+    font-size: 1.05rem;
+  }
+
+  .top-metric-val small {
+    font-size: 0.5rem;
+  }
+
+  /* Telemetry Bar below gauge (Ookla Style) */
   .telemetry-bar {
     grid-template-columns: 1fr;
-    gap: 0.6rem;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
     margin-bottom: 1rem;
   }
 
   .telemetry-card {
-    padding: 0.65rem 0.85rem;
-    gap: 10px;
+    padding: 0.6rem 0.85rem;
+    gap: 12px;
     border-radius: var(--radius-sm);
   }
 
   .telemetry-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .telemetry-pill {
-    max-width: 130px;
-    font-size: 0.62rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
   }
 
   .telemetry-value {
@@ -1122,7 +1243,7 @@ body {
   }
 
   .telemetry-sub {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
   }
 
   /* Speedometer Gauge on Mobile */

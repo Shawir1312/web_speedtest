@@ -41,10 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadValEl = document.getElementById('downloadValue');
   const uploadValEl = document.getElementById('uploadValue');
 
-  const pingCard = document.getElementById('pingCard');
-  const jitterCard = document.getElementById('jitterCard');
-  const downloadCard = document.getElementById('downloadCard');
-  const uploadCard = document.getElementById('uploadCard');
+  const pingCard = document.getElementById('topPingBox');
+  const jitterCard = document.getElementById('topJitterBox');
+  const downloadCard = document.getElementById('topDownloadBox');
+  const uploadCard = document.getElementById('topUploadBox');
 
   const dataUsedVal = document.getElementById('dataUsedValue');
   const streamCountVal = document.getElementById('streamCountValue');

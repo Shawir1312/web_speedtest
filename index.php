@@ -67,45 +67,38 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
       </div>
     </header>
 
-    <!-- Telemetry Information (Client & Server Node) -->
-    <section class="telemetry-bar">
-      <!-- Client Info -->
-      <div class="telemetry-card telemetry-client">
-        <div class="telemetry-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
+    <!-- Top 4-Metrics Bar (Tampil di Atas Gauge) -->
+    <section class="top-metrics-header" id="topMetricsHeader">
+      <div class="top-metric-box top-ping" id="topPingBox">
+        <div class="top-metric-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>PING</span>
         </div>
-        <div class="telemetry-details">
-          <div class="telemetry-top">
-            <span class="telemetry-badge-label">KLIEN ANDA</span>
-            <span class="telemetry-pill" id="clientIpText">Memeriksa IP...</span>
-          </div>
-          <div class="telemetry-value" id="clientIspText">Mendeteksi ISP...</div>
-          <div class="telemetry-sub" id="clientLocText">Menghubungkan ke node...</div>
-        </div>
+        <div class="top-metric-val"><span id="pingValue">--</span> <small>ms</small></div>
       </div>
 
-      <!-- Server VPS Node Info -->
-      <div class="telemetry-card telemetry-server">
-        <div class="telemetry-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-            <line x1="6" y1="6" x2="6.01" y2="6"></line>
-            <line x1="6" y1="18" x2="6.01" y2="18"></line>
-          </svg>
+      <div class="top-metric-box top-jitter" id="topJitterBox">
+        <div class="top-metric-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3 8 4-16 3 8h4"></path></svg>
+          <span>JITTER</span>
         </div>
-        <div class="telemetry-details">
-          <div class="telemetry-top">
-            <span class="telemetry-badge-label"><span class="status-dot"></span> NODE VPS</span>
-            <span class="telemetry-pill pill-purple" id="serverProviderText"><?= htmlspecialchars($config['provider_name'] ?? 'S.NET') ?></span>
-          </div>
-          <div class="telemetry-value" id="serverNameText"><?= htmlspecialchars($config['server_name'] ?? 'S.NET Node') ?></div>
-          <div class="telemetry-sub" id="serverLocText"><?= htmlspecialchars($config['server_location'] ?? 'Jakarta, ID') ?></div>
+        <div class="top-metric-val"><span id="jitterValue">--</span> <small>ms</small></div>
+      </div>
+
+      <div class="top-metric-box top-download" id="topDownloadBox">
+        <div class="top-metric-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>UNDUHAN</span>
         </div>
+        <div class="top-metric-val"><span id="downloadValue">--</span> <small>Mbps</small></div>
+      </div>
+
+      <div class="top-metric-box top-upload" id="topUploadBox">
+        <div class="top-metric-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span>UNGGAHAN</span>
+        </div>
+        <div class="top-metric-val"><span id="uploadValue">--</span> <small>Mbps</small></div>
       </div>
     </section>
 
@@ -129,110 +122,62 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
           <div class="test-phase-label" id="testPhaseLabel">SIAP</div>
           <div class="current-speed-value" id="currentSpeedValue">0</div>
           <div class="current-speed-unit" id="currentSpeedUnit">Mbps</div>
-          <div class="gauge-summary-pill" id="gaugeSummaryPill" style="display: none;">
-            <span class="pill-dl" id="pillDl">↓ 0.0 Mbps</span>
-            <span class="pill-divider">•</span>
-            <span class="pill-ul" id="pillUl">↑ 0.0 Mbps</span>
-          </div>
         </div>
       </div>
     </main>
 
-    <!-- Live Primary Metrics Grid -->
-    <section class="metrics-grid">
-      <!-- Ping Card -->
-      <div class="metric-card ping-card" id="pingCard">
-        <div class="metric-header">
-          <div class="metric-title-group">
-            <div class="metric-icon ping-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-              </svg>
-            </div>
-            <span class="metric-name">Latency</span>
-          </div>
-          <span class="metric-badge">IDLE</span>
+    <!-- Post Test Action Buttons -->
+    <section class="post-test-actions" id="postTestActions">
+      <button id="btnRestart" class="btn-action-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <polyline points="23 20 23 14 17 14"></polyline>
+          <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+        </svg>
+        <span>Uji Ulang</span>
+      </button>
+
+      <button id="btnShare" class="btn-action-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span>Bagikan Hasil</span>
+      </button>
+    </section>
+
+    <!-- Telemetry Information (Client & Server Node di Bawah Gauge) -->
+    <section class="telemetry-bar">
+      <!-- Client Info -->
+      <div class="telemetry-card telemetry-client">
+        <div class="telemetry-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
         </div>
-        <div class="metric-value-container">
-          <span class="metric-number" id="pingValue">--</span>
-          <span class="metric-unit">ms</span>
-        </div>
-        <div class="metric-footer">
-          <span>Respon RTT Klien-Server</span>
-          <span>Ping</span>
+        <div class="telemetry-details">
+          <div class="telemetry-value" id="clientIspText">Mendeteksi ISP Klien...</div>
+          <div class="telemetry-sub"><span id="clientIpText">Memeriksa IP...</span> &bull; <span id="clientLocText">Lokasi Klien</span></div>
         </div>
       </div>
 
-      <!-- Jitter Card -->
-      <div class="metric-card jitter-card" id="jitterCard">
-        <div class="metric-header">
-          <div class="metric-title-group">
-            <div class="metric-icon jitter-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12h4l3 8 4-16 3 8h4"></path>
-              </svg>
-            </div>
-            <span class="metric-name">Jitter</span>
-          </div>
-          <span class="metric-badge">STABILITY</span>
+      <!-- Server VPS Node Info -->
+      <div class="telemetry-card telemetry-server">
+        <div class="telemetry-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+          </svg>
         </div>
-        <div class="metric-value-container">
-          <span class="metric-number" id="jitterValue">--</span>
-          <span class="metric-unit">ms</span>
-        </div>
-        <div class="metric-footer">
-          <span>Variasi Deviasi Ping</span>
-          <span>Jitter</span>
-        </div>
-      </div>
-
-      <!-- Download Card -->
-      <div class="metric-card download-card" id="downloadCard">
-        <div class="metric-header">
-          <div class="metric-title-group">
-            <div class="metric-icon download-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </div>
-            <span class="metric-name">Download</span>
-          </div>
-          <span class="metric-badge">BANDWIDTH</span>
-        </div>
-        <div class="metric-value-container">
-          <span class="metric-number" id="downloadValue">--</span>
-          <span class="metric-unit">Mbps</span>
-        </div>
-        <div class="metric-footer">
-          <span>Kecepatan Unduh Klien</span>
-          <span>Peak</span>
-        </div>
-      </div>
-
-      <!-- Upload Card -->
-      <div class="metric-card upload-card" id="uploadCard">
-        <div class="metric-header">
-          <div class="metric-title-group">
-            <div class="metric-icon upload-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-            </div>
-            <span class="metric-name">Upload</span>
-          </div>
-          <span class="metric-badge">BANDWIDTH</span>
-        </div>
-        <div class="metric-value-container">
-          <span class="metric-number" id="uploadValue">--</span>
-          <span class="metric-unit">Mbps</span>
-        </div>
-        <div class="metric-footer">
-          <span>Kecepatan Unggah Klien</span>
-          <span>Peak</span>
+        <div class="telemetry-details">
+          <div class="telemetry-value" id="serverNameText"><?= htmlspecialchars($config['server_name'] ?? 'S.NET Node') ?></div>
+          <div class="telemetry-sub"><?= htmlspecialchars($config['server_location'] ?? 'Jakarta, ID') ?> &bull; <span id="serverProviderText"><?= htmlspecialchars($config['provider_name'] ?? 'S.NET') ?></span></div>
         </div>
       </div>
     </section>
