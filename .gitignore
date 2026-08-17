@@ -1,0 +1,13 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Logs & Temporary Files
+*.log
+.system_generated/
+
+# PHP Development
+*.swp
+*.swo
+.vscode/
+.idea/

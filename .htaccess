@@ -1,0 +1,26 @@
+# S.NET Speedtest - Web Server Configuration (Apache)
+
+# 1. Nonaktifkan kompresi gzip / deflate untuk endpoint download dan ping
+<IfModule mod_deflate.c>
+    SetEnvIfNoCase Request_URI "^/api/download\.php$" no-gzip dont-vary
+    SetEnvIfNoCase Request_URI "^/api/ping\.php$" no-gzip dont-vary
+    SetEnvIfNoCase Request_URI "^/api/upload\.php$" no-gzip dont-vary
+</IfModule>
+
+# 2. Nonaktifkan cache untuk API
+<IfModule mod_headers.c>
+    <FilesMatch "^(ping|download|upload|ipinfo|results)\.php$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+</IfModule>
+
+# 3. Konfigurasi PHP Options jika didukung
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 128M
+    php_value post_max_size 128M
+    php_value memory_limit 512M
+    php_value max_execution_time 120
+</IfModule>

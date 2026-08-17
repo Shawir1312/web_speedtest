@@ -1,0 +1,17 @@
+[
+    {
+        "id": "502bddc136",
+        "timestamp": 1786944761,
+        "date_formatted": "2026-08-17 05:32:41",
+        "ping": 1.5,
+        "jitter": 0.7,
+        "download": 6939.79,
+        "upload": 2105.1,
+        "loaded_ping": 0,
+        "data_transferred_mb": 15993.38,
+        "client_ip": "127.0.0.1",
+        "client_isp": "Localhost / Private Network",
+        "server_name": "S.NET Ultra Node #01",
+        "streams": 4
+    }
+]
