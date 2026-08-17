@@ -105,10 +105,11 @@ class SpeedGauge {
     }
 
     // 1. Gambar Track Busur Latar Belakang (Dark Gray Track)
+    const trackWidth = Math.max(8, Math.min(14, radius * 0.10));
     ctx.beginPath();
     ctx.arc(cx, cy, radius, this.startAngle, this.endAngle, false);
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
-    ctx.lineWidth = 14;
+    ctx.lineWidth = trackWidth;
     ctx.lineCap = 'round';
     ctx.stroke();
 
@@ -139,9 +140,9 @@ class SpeedGauge {
       }
 
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 14;
+      ctx.lineWidth = trackWidth;
       ctx.lineCap = 'round';
-      ctx.shadowBlur = 18;
+      ctx.shadowBlur = 16;
       ctx.stroke();
       ctx.shadowBlur = 0; // reset shadow
     }
@@ -149,14 +150,15 @@ class SpeedGauge {
     // 3. Gambar Ticks & Label Skala Kecepatan
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = '600 11px Outfit, sans-serif';
+    const fontSize = Math.max(9, Math.min(12, Math.round(radius * 0.085)));
+    ctx.font = `600 ${fontSize}px Outfit, sans-serif`;
 
     this.scalePoints.forEach((val) => {
       const angle = this.speedToAngle(val);
       const isMajor = [0, 10, 50, 100, 500, 1000].includes(val);
       
-      const innerR = radius - (isMajor ? 18 : 12);
-      const outerR = radius - 4;
+      const innerR = radius - (isMajor ? radius * 0.14 : radius * 0.09);
+      const outerR = radius - 3;
       const x1 = cx + Math.cos(angle) * innerR;
       const y1 = cy + Math.sin(angle) * innerR;
       const x2 = cx + Math.cos(angle) * outerR;
@@ -166,11 +168,11 @@ class SpeedGauge {
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
       ctx.strokeStyle = isMajor ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)';
-      ctx.lineWidth = isMajor ? 2.5 : 1.5;
+      ctx.lineWidth = isMajor ? 2 : 1;
       ctx.stroke();
 
       if (isMajor) {
-        const textR = radius - 30;
+        const textR = radius - radius * 0.23;
         const tx = cx + Math.cos(angle) * textR;
         const ty = cy + Math.sin(angle) * textR;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';

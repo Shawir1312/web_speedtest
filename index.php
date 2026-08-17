@@ -72,18 +72,18 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
       <!-- Client Info -->
       <div class="telemetry-card telemetry-client">
         <div class="telemetry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
             <line x1="8" y1="21" x2="16" y2="21"></line>
             <line x1="12" y1="17" x2="12" y2="21"></line>
           </svg>
         </div>
         <div class="telemetry-details">
-          <div class="telemetry-label">
-            <span>Klien Anda</span>
-            <span id="clientIpText">Memeriksa IP...</span>
+          <div class="telemetry-top">
+            <span class="telemetry-badge-label">KLIEN ANDA</span>
+            <span class="telemetry-pill" id="clientIpText">Memeriksa IP...</span>
           </div>
-          <div class="telemetry-value" id="clientIspText">Mendeteksi ISP Klien...</div>
+          <div class="telemetry-value" id="clientIspText">Mendeteksi ISP...</div>
           <div class="telemetry-sub" id="clientLocText">Menghubungkan ke node...</div>
         </div>
       </div>
@@ -91,7 +91,7 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
       <!-- Server VPS Node Info -->
       <div class="telemetry-card telemetry-server">
         <div class="telemetry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
             <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
             <line x1="6" y1="6" x2="6.01" y2="6"></line>
@@ -99,9 +99,9 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
           </svg>
         </div>
         <div class="telemetry-details">
-          <div class="telemetry-label">
-            <span><span class="status-dot"></span> Server Node VPS</span>
-            <span id="serverProviderText"><?= htmlspecialchars($config['provider_name'] ?? 'S.NET') ?></span>
+          <div class="telemetry-top">
+            <span class="telemetry-badge-label"><span class="status-dot"></span> NODE VPS</span>
+            <span class="telemetry-pill pill-purple" id="serverProviderText"><?= htmlspecialchars($config['provider_name'] ?? 'S.NET') ?></span>
           </div>
           <div class="telemetry-value" id="serverNameText"><?= htmlspecialchars($config['server_name'] ?? 'S.NET Node') ?></div>
           <div class="telemetry-sub" id="serverLocText"><?= htmlspecialchars($config['server_location'] ?? 'Jakarta, ID') ?></div>
