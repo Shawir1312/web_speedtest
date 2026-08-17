@@ -129,6 +129,11 @@ $tagline = htmlspecialchars($config['app_tagline'] ?? 'Speedtest');
           <div class="test-phase-label" id="testPhaseLabel">SIAP</div>
           <div class="current-speed-value" id="currentSpeedValue">0</div>
           <div class="current-speed-unit" id="currentSpeedUnit">Mbps</div>
+          <div class="gauge-summary-pill" id="gaugeSummaryPill" style="display: none;">
+            <span class="pill-dl" id="pillDl">↓ 0.0 Mbps</span>
+            <span class="pill-divider">•</span>
+            <span class="pill-ul" id="pillUl">↑ 0.0 Mbps</span>
+          </div>
         </div>
       </div>
     </main>

@@ -416,6 +416,25 @@ body {
   margin-top: 3px;
 }
 
+.gauge-summary-pill {
+  margin-top: 8px;
+  padding: 4px 12px;
+  background: rgba(14, 20, 38, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.gauge-summary-pill .pill-dl { color: var(--primary-cyan); font-family: var(--font-mono); }
+.gauge-summary-pill .pill-ul { color: #c084fc; font-family: var(--font-mono); }
+.gauge-summary-pill .pill-divider { color: var(--text-dim); }
+
 /* Start Button Overlay */
 .start-btn-container {
   position: absolute;
@@ -535,17 +554,28 @@ body {
   transition: var(--transition-smooth);
 }
 
-.metric-card.active {
+.metric-card.active,
+.metric-card.completed {
   border-color: var(--border-glow);
   background: var(--bg-card-hover);
-  transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
-.metric-card.download-card.active::before { background: linear-gradient(90deg, var(--primary-cyan), var(--primary-blue)); }
-.metric-card.upload-card.active::before { background: linear-gradient(90deg, var(--accent-purple), var(--accent-magenta)); }
-.metric-card.ping-card.active::before { background: var(--accent-yellow); }
-.metric-card.jitter-card.active::before { background: var(--accent-green); }
+.metric-card.active {
+  transform: translateY(-2px);
+}
+
+.metric-card.download-card.active::before,
+.metric-card.download-card.completed::before { background: linear-gradient(90deg, var(--primary-cyan), var(--primary-blue)); }
+
+.metric-card.upload-card.active::before,
+.metric-card.upload-card.completed::before { background: linear-gradient(90deg, var(--accent-purple), var(--accent-magenta)); }
+
+.metric-card.ping-card.active::before,
+.metric-card.ping-card.completed::before { background: var(--accent-yellow); }
+
+.metric-card.jitter-card.active::before,
+.metric-card.jitter-card.completed::before { background: var(--accent-green); }
 
 .metric-header {
   display: flex;

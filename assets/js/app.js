@@ -77,9 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // UI Event Handlers
   function handleStatusChange(status) {
+    const gaugeSummaryPill = document.getElementById('gaugeSummaryPill');
     if (status === 'ping') {
       btnStartContainer.style.display = 'none';
       gaugeCenterContent.style.display = 'flex';
+      if (gaugeSummaryPill) gaugeSummaryPill.style.display = 'none';
       testPhaseLabel.textContent = 'MENGUKUR PING & JITTER...';
       testPhaseLabel.className = 'test-phase-label active-ping';
       pingCard.classList.add('active');
@@ -90,6 +92,8 @@ document.addEventListener('DOMContentLoaded', () => {
       testPhaseLabel.className = 'test-phase-label active-download';
       pingCard.classList.remove('active');
       jitterCard.classList.remove('active');
+      pingCard.classList.add('completed');
+      jitterCard.classList.add('completed');
       downloadCard.classList.add('active');
       currentSpeedUnit.textContent = 'Mbps';
       gauge.setMode('download');
@@ -97,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       testPhaseLabel.textContent = 'MENGUNGGAH (UPLOAD)...';
       testPhaseLabel.className = 'test-phase-label active-upload';
       downloadCard.classList.remove('active');
+      downloadCard.classList.add('completed');
       uploadCard.classList.add('active');
       currentSpeedUnit.textContent = 'Mbps';
       gauge.setMode('upload');
@@ -104,15 +109,16 @@ document.addEventListener('DOMContentLoaded', () => {
       testPhaseLabel.textContent = 'PENGUJIAN SELESAI';
       testPhaseLabel.className = 'test-phase-label active-done';
       uploadCard.classList.remove('active');
-      gauge.setSpeed(0, 'done');
+      uploadCard.classList.add('completed');
       postTestActions.classList.add('show');
     } else if (status === 'idle') {
       btnStartContainer.style.display = 'flex';
       gaugeCenterContent.style.display = 'none';
-      downloadCard.classList.remove('active');
-      uploadCard.classList.remove('active');
-      pingCard.classList.remove('active');
-      jitterCard.classList.remove('active');
+      if (gaugeSummaryPill) gaugeSummaryPill.style.display = 'none';
+      downloadCard.classList.remove('active', 'completed');
+      uploadCard.classList.remove('active', 'completed');
+      pingCard.classList.remove('active', 'completed');
+      jitterCard.classList.remove('active', 'completed');
       gauge.reset();
     }
   }
@@ -127,8 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function handleDownloadProgress({ currentSpeed, bytesLoaded }) {
     gauge.setSpeed(currentSpeed, 'download');
-    currentSpeedValue.textContent = currentSpeed >= 100 ? currentSpeed.toFixed(0) : currentSpeed.toFixed(1);
     downloadValEl.textContent = currentSpeed >= 100 ? currentSpeed.toFixed(0) : currentSpeed.toFixed(1);
+    currentSpeedValue.textContent = currentSpeed >= 100 ? currentSpeed.toFixed(0) : currentSpeed.toFixed(1);
     
     chart.addDownloadPoint(currentSpeed);
     dataUsedVal.textContent = (bytesLoaded / (1024 * 1024)).toFixed(1) + ' MB';
@@ -136,8 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function handleUploadProgress({ currentSpeed, bytesUploaded }) {
     gauge.setSpeed(currentSpeed, 'upload');
-    currentSpeedValue.textContent = currentSpeed >= 100 ? currentSpeed.toFixed(0) : currentSpeed.toFixed(1);
     uploadValEl.textContent = currentSpeed >= 100 ? currentSpeed.toFixed(0) : currentSpeed.toFixed(1);
+    currentSpeedValue.textContent = currentSpeed >= 100 ? currentSpeed.toFixed(0) : currentSpeed.toFixed(1);
 
     chart.addUploadPoint(currentSpeed);
     const totalMb = (engine.results.dataTransferredMb + bytesUploaded / (1024 * 1024)).toFixed(1);
@@ -146,11 +152,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function handleComplete(results) {
     audio.playComplete();
+
+    // Tampilkan seluruh nilai akhir dengan presisi tinggi pada keempat kartu
+    pingValEl.textContent = results.ping > 0 ? results.ping.toFixed(1) : '0.0';
+    jitterValEl.textContent = results.jitter > 0 ? results.jitter.toFixed(1) : '0.0';
+    downloadValEl.textContent = results.download > 0 ? results.download.toFixed(1) : '0.0';
+    uploadValEl.textContent = results.upload > 0 ? results.upload.toFixed(1) : '0.0';
+    dataUsedVal.textContent = results.dataTransferredMb.toFixed(1) + ' MB';
+
+    // Berikan efek highlight completed pada keempat kartu metrik
+    pingCard.classList.add('completed');
+    jitterCard.classList.add('completed');
+    downloadCard.classList.add('completed');
+    uploadCard.classList.add('completed');
+
+    // Tampilkan di gauge tengah
     currentSpeedValue.textContent = results.download.toFixed(1);
     currentSpeedUnit.textContent = 'Mbps (Unduh)';
-    downloadValEl.textContent = results.download.toFixed(1);
-    uploadValEl.textContent = results.upload.toFixed(1);
-    dataUsedVal.textContent = results.dataTransferredMb.toFixed(1) + ' MB';
+    
+    const gaugeSummaryPill = document.getElementById('gaugeSummaryPill');
+    if (gaugeSummaryPill) {
+      document.getElementById('pillDl').textContent = `↓ ${results.download.toFixed(1)} Mbps`;
+      document.getElementById('pillUl').textContent = `↑ ${results.upload.toFixed(1)} Mbps`;
+      gaugeSummaryPill.style.display = 'inline-flex';
+    }
+
+    gauge.setSpeed(results.download, 'done');
+    postTestActions.classList.add('show');
 
     // Simpan hasil ke backend
     try {
